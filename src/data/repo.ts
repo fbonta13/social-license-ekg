@@ -16,6 +16,12 @@ export interface Repo {
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+/** VITE_APP_MODE=demo forces the bundled demo data even if database keys are present. */
+const forceDemo = (import.meta.env.VITE_APP_MODE as string | undefined) === 'demo';
+
+/** Addresses of the two deployments, for the switch in the header. Either may be empty. */
+export const LIVE_URL = (import.meta.env.VITE_LIVE_URL as string | undefined) ?? '';
+export const DEMO_URL = (import.meta.env.VITE_DEMO_URL as string | undefined) ?? '';
 
 const localAssets: Asset[] = [];
 
@@ -45,4 +51,4 @@ function liveRepo(client: SupabaseClient): Repo {
   };
 }
 
-export const repo: Repo = url && key ? liveRepo(createClient(url, key)) : demoRepo;
+export const repo: Repo = !forceDemo && url && key ? liveRepo(createClient(url, key)) : demoRepo;

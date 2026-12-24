@@ -263,3 +263,14 @@ input:focus, textarea:focus, select:focus { border-color: var(--teal); outline: 
   .verdict { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* ---- live / demo switch */
+.top-right { display: flex; align-items: center; gap: 14px; }
+.mode-switch { display: inline-flex; border: 1px solid var(--rule); border-radius: var(--r); overflow: hidden; font-size: 13px; font-weight: 600; }
+.mode-switch a, .mode-switch span { padding: 4px 12px; text-decoration: none; }
+.mode-switch a { color: var(--ink-2); background: var(--panel); }
+.mode-switch a:hover { color: var(--ink); background: var(--paper); }
+.mode-switch [aria-current] { background: var(--ink); color: #fff; }
+.signout { font-size: 13px; }
+.demo-bar a { color: #5d4508; font-weight: 600; margin-left: 6px; }
+.signin-demo { margin-top: 24px; color: var(--ink-2); font-size: 14px; }

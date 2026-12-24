@@ -19,6 +19,23 @@ npm run build:preview  # one self-contained HTML file in dist-preview/ for shari
 npm run build:demo     # small static demo site in dist-demo/ (Preact, no database client)
 ```
 
+## Live app and demo
+
+One repository, two Vercel projects, both deployed on every push to `main`:
+
+| Address | Vercel project | Data | Settings |
+|---|---|---|---|
+| https://social-license-ekg-app.vercel.app | social-license-ekg-app | Real data from Supabase, sign-in required | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_DEMO_URL` |
+| https://social-license-ekg-demo.vercel.app | social-license-ekg-demo | Fictional demo data, public | `VITE_APP_MODE=demo`, `VITE_LIVE_URL` |
+
+Any change to the interface therefore appears on both. The Live / Demo switch in the header moves between them.
+
+**Access:** anyone can request a sign-in link, but only active e-mails in the `app_users` table see data. Add someone in the Supabase SQL editor:
+
+```sql
+insert into app_users (email, role) values ('name@example.com', 'analyst');  -- roles: admin, analyst, viewer
+```
+
 ## Go live (all free tiers)
 
 1. **Database.** Create a Supabase project and run `supabase/migrations/0001_init.sql` in the SQL editor. In Authentication, enable e-mail (magic link) sign-in and add your site URL.
