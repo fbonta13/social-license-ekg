@@ -1,0 +1,40 @@
+{
+  "name": "social-license-ekg",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "build:preview": "vite build --mode preview",
+    "typecheck": "tsc",
+    "collect": "tsx worker/run.ts collect",
+    "classify": "tsx worker/run.ts classify",
+    "alerts": "tsx worker/run.ts alerts",
+    "brief": "tsx worker/run.ts brief",
+    "daily": "tsx worker/run.ts daily",
+    "seed:demo": "tsx worker/run.ts seed-demo",
+    "build:demo": "vite build -c vite.demo.config.ts && mv dist-demo/index-demo.html dist-demo/index.html"
+  },
+  "dependencies": {
+    "@fontsource/public-sans": "^5.3.1",
+    "@supabase/supabase-js": "^2.120.0",
+    "fast-xml-parser": "^5.12.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "preact": "^11.3.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

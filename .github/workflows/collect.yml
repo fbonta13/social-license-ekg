@@ -1,0 +1,35 @@
+name: Collect, classify and alert
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'   # every 6 hours (UTC). Also keeps a free Supabase project from pausing.
+  workflow_dispatch: {}
+
+concurrency: { group: collect, cancel-in-progress: false }
+
+jobs:
+  run:
+    # Off until the database and LLM secrets are set: add a repository variable EKG_ENABLED = true
+    if: ${{ vars.EKG_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run daily
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          SEARCH_PROVIDER: ${{ secrets.SEARCH_PROVIDER }}
+          SEARCH_API_KEY: ${{ secrets.SEARCH_API_KEY }}
+          HTTP_USER_AGENT: ${{ secrets.HTTP_USER_AGENT }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          ALERT_EMAIL_FROM: ${{ secrets.ALERT_EMAIL_FROM }}
+          APP_URL: ${{ secrets.APP_URL }}
