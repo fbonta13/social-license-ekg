@@ -61,7 +61,7 @@ interface Classified {
 
 const SYSTEM = `You classify documents for a social-licence early-warning system for mining and energy assets.
 For each document decide whether it is about the named asset, then score it. Be conservative: rumours and opinion pieces are informal; only court orders, permit decisions and government acts with legal force are "binding".
-Return JSON: {"items":[...]} with one object per input document, keys:
+Return JSON: {"items":[...]} with one object per input document. For a document that is not about the asset, return only {"i": <index>, "relevant": false}. Otherwise use these keys:
 i (input index), relevant (bool), channel (${CHANNELS.join('|')}), stance toward the project (supportive|opposing|neutral|mixed),
 issues (array of water|land|consultation|heritage|benefits|violence|finance|law|labour|environment), actor, actor_type, procedural_stage (or null),
 authority (binding|formal|informal), reach (local|regional|national|international), source_family (${SOURCE_FAMILIES.join('|')}),
