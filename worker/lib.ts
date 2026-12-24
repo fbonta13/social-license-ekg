@@ -2,9 +2,15 @@
 import { createHash } from 'node:crypto';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
+const SINGLE_LINE = new Set(['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'LLM_BASE_URL', 'LLM_API_KEY', 'LLM_MODEL', 'SEARCH_API_KEY', 'RESEND_API_KEY']);
+
 export function env(name: string, fallback?: string): string {
-  const v = process.env[name] ?? fallback;
+  const raw = process.env[name];
+  const v = raw === undefined || raw.trim() === '' ? fallback : raw.trim();
   if (v === undefined) throw new Error(`Missing environment variable ${name}. See .env.example.`);
+  if (SINGLE_LINE.has(name) && /\s/.test(v)) {
+    throw new Error(`${name} contains a space or line break. Re-enter it as a single line (GitHub: Settings > Secrets and variables > Actions > ${name} > Update).`);
+  }
   return v;
 }
 
